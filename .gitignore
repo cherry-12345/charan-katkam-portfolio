@@ -1,36 +1,49 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
-
-# dependencies
-/node_modules
+# Dependencies
+/node_modules/
 /.pnp
 .pnp.js
 
-# testing
-/coverage
-
-# next.js
+# Next.js generated files
 /.next/
+/.next-dev/
 /out/
+/next-env.d.ts
 
-# production
-/build
+# Production
+/build/
+/dist/
 
-# misc
-.DS_Store
-*.pem
+# Testing
+/coverage/
+/coverage-final.json
+/playwright-report/
+/test-results/
+/.lighthouseci/
 
-# debug
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Vercel
+.vercel/
+
+# TypeScript
+*.tsbuildinfo
+
+# Logs
+*.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+pnpm-debug.log*
 
-# local env files
-.env*.local
+# Operating system
+.DS_Store
+Thumbs.db
 
-# vercel
-.vercel
+# IDE
+.idea/
 
-# typescript
-*.tsbuildinfo
-next-env.d.ts
-.early.coverage
+# Certificates
+*.pem

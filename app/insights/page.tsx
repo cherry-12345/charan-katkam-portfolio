@@ -1,16 +1,30 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { SITE_URL } from '../config/site'
 import { insightPosts } from '../data/insightsPosts'
 
 export const metadata: Metadata = {
   title: 'Insights | Charan Katkam',
   description:
-    'Engineering notes on SmartSDLC, e-commerce performance, and computer-vision interaction design.',
+    'Engineering notes on SmartSDLC, e-commerce architecture, and computer-vision interaction design.',
+  alternates: {
+    canonical: '/insights',
+  },
+  openGraph: {
+    type: 'website',
+    title: 'Insights | Charan Katkam',
+    description:
+      'Engineering notes on SmartSDLC, e-commerce architecture, and computer-vision interaction design.',
+    url: `${SITE_URL}/insights`,
+  },
 }
 
 export default function InsightsPage() {
   return (
-    <main className="min-h-screen bg-[color:var(--color-bg)] text-[color:var(--color-text)] pt-28 pb-24">
+    <main
+      id="main-content"
+      className="min-h-screen bg-[color:var(--color-bg)] text-[color:var(--color-text)] pt-28 pb-24"
+    >
       <section className="container-max section-padding mb-16">
         <p className="text-xs uppercase tracking-[0.25em] font-mono text-[color:var(--color-accent)] mb-4">
           Charan Katkam
@@ -19,7 +33,7 @@ export default function InsightsPage() {
           Insights
         </h1>
         <p className="text-lg text-[color:var(--color-muted)] max-w-3xl leading-relaxed">
-          Short write-ups on real project decisions, tradeoffs, and measurable outcomes across AI and full-stack builds.
+          Short write-ups on real project decisions, tradeoffs, and architecture across AI and full-stack builds.
         </p>
       </section>
 

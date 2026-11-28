@@ -1,22 +1,15 @@
 import './globals.css'
 import type { Metadata } from 'next'
-import {
-  Inter,
-  IBM_Plex_Mono,
-} from 'next/font/google'
+import { Inter, IBM_Plex_Mono } from 'next/font/google'
+import { SITE_NAME, SITE_URL } from './config/site'
 import { ThemeProvider } from './components/ThemeProvider'
+import Header from './components/Header'
+import Footer from './components/Footer'
 
-const headingFont = Inter({
+const interFont = Inter({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800'],
-  variable: '--font-heading',
-  display: 'swap',
-})
-
-const bodyFont = Inter({
-  subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700'],
-  variable: '--font-body',
+  weight: ['300', '400', '500', '600', '700', '800'],
+  variable: '--font-inter',
   display: 'swap',
 })
 
@@ -28,10 +21,7 @@ const monoFont = IBM_Plex_Mono({
 })
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://www.charankatkam.me'),
-  alternates: {
-    canonical: '/',
-  },
+  metadataBase: new URL(SITE_URL),
   title: 'Charan Katkam | Full Stack & AI Developer',
   description:
     'Full Stack Developer and AI Engineer from Hyderabad. Building intelligent web apps with React, Next.js, Python, and IBM Granite AI. Open to 2026 internships.',
@@ -45,9 +35,10 @@ export const metadata: Metadata = {
   ],
   openGraph: {
     title: 'Charan Katkam | Full Stack & AI Developer',
-    description: 'Portfolio of Charan Katkam - AI-powered web projects with measurable impact.',
-    url: 'https://www.charankatkam.me',
-    siteName: 'Charan Katkam Portfolio',
+    description:
+      'Portfolio of Charan Katkam - AI-powered web and full-stack software engineering projects.',
+    url: SITE_URL,
+    siteName: SITE_NAME,
     images: [
       {
         url: '/og-image.png',
@@ -62,7 +53,8 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Charan Katkam | Full Stack & AI Developer',
-    description: 'Portfolio of Charan Katkam - AI-powered web projects with measurable impact.',
+    description:
+      'Portfolio of Charan Katkam - AI-powered web and full-stack software engineering projects.',
     images: ['/og-image.png'],
   },
   robots: {
@@ -78,11 +70,17 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body
-        className={`${bodyFont.variable} ${headingFont.variable} ${monoFont.variable}`}
-      >
+      <body className={`${interFont.variable} ${monoFont.variable}`}>
         <ThemeProvider>
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:px-4 focus:py-2 focus:rounded-full focus:bg-[color:var(--color-accent)] focus:text-[color:var(--color-on-accent)] focus:font-medium focus:shadow-lg"
+          >
+            Skip to main content
+          </a>
+          <Header />
           {children}
+          <Footer />
         </ThemeProvider>
       </body>
     </html>

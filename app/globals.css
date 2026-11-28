@@ -5,6 +5,30 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  section[id] {
+    scroll-margin-top: 20px;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 
   :root {
@@ -14,9 +38,9 @@
     --color-text: #101a2b;
     --color-muted: #5e6d82;
     --color-border: #cfd8e6;
-    --color-accent: #2d6bff;
-    --color-accent-strong: #1f56d9;
-    --color-accent-alt: #1284ff;
+    --color-accent: #1d56d8;
+    --color-accent-strong: #1744b0;
+    --color-accent-alt: #1266d6;
     --color-on-accent: #f2f5ff;
     --color-accent-glow: rgba(45, 107, 255, 0.24);
     --color-alt-glow: rgba(18, 132, 255, 0.18);
@@ -45,7 +69,7 @@
     background-color: var(--color-bg);
     background-image: linear-gradient(150deg, var(--color-bg), var(--color-bg));
     color: var(--color-text);
-    font-family: var(--font-body);
+    font-family: var(--font-inter), sans-serif;
     @apply transition-colors duration-300 antialiased;
   }
 
@@ -55,7 +79,7 @@
   h4,
   h5,
   h6 {
-    font-family: var(--font-heading);
+    font-family: var(--font-inter), sans-serif;
     letter-spacing: -0.02em;
   }
 

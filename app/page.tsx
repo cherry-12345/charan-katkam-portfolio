@@ -1,4 +1,5 @@
-import Header from './components/Header'
+import type { Metadata } from 'next'
+import StructuredData from './components/StructuredData'
 import HeroSection from './components/HeroSection'
 import AboutSection from './components/AboutSection'
 import SkillsSection from './components/SkillsSection'
@@ -7,12 +8,20 @@ import ExperienceSection from './components/ExperienceSection'
 import ProjectsSection from './components/ProjectsSection'
 import InsightsSection from './components/InsightsSection'
 import ContactSection from './components/ContactSection'
-import Footer from './components/Footer'
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: '/',
+  },
+  openGraph: {
+    url: '/',
+  },
+}
 
 export default function Home() {
   return (
-    <main className="min-h-screen">
-      <Header />
+    <main id="main-content" className="min-h-screen">
+      <StructuredData />
       <HeroSection />
       <AboutSection />
       <SkillsSection />
@@ -21,7 +30,6 @@ export default function Home() {
       <ProjectsSection />
       <InsightsSection />
       <ContactSection />
-      <Footer />
     </main>
   )
 }
